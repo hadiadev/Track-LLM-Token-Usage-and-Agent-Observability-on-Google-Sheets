@@ -1,0 +1,542 @@
+{
+  "name": "Track LLM Token Usage and Agent Observability on Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Welcome to Troopers!\n\nSo glad you’re here! 😊 Are you already a Troopers client, or just getting started?",
+        "options": {}
+      },
+      "id": "7b0d95b9-9d1f-4f13-ab56-11ed40ec4201",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "position": [
+        720,
+        432
+      ],
+      "webhookId": "5e11697c-dfc4-457e-b535-43f65ba8da81",
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{  $('When chat message received').item.json.chatInput }}",
+        "options": {
+          "systemMessage": "=You are a helpful assistant",
+          "returnIntermediateSteps": true
+        }
+      },
+      "id": "115c0419-7e96-4e5f-9ba6-f637549b3d5d",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        1184,
+        432
+      ],
+      "typeVersion": 2.1
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1O4PVOD584KWLzzj8gEym95hs8z3-Y4UjImMwKfby98c/edit#gid=0",
+          "cachedResultName": "Token cost tracker"
+        },
+        "columns": {
+          "value": {
+            "date": "={{ $fromAI(\"date\") }}",
+            "model": "={{ $fromAI(\"model\") }}",
+            "llm_node": "={{ $fromAI(\"llm_node\") }}",
+            "client_id": "={{ $fromAI(\"client_id\") }}",
+            "input_cost": "={{ $fromAI(\"input_cost\") }}",
+            "total_cost": "={{ $fromAI(\"total_cost\") }}",
+            "output_cost": "={{ $fromAI(\"output_cost\") }}",
+            "workflow_id": "={{ $fromAI(\"workflow_id\") }}",
+            "execution_id": "={{ $fromAI(\"execution_id\") }}",
+            "input_tokens": "={{ $fromAI(\"input_tokens\") }}",
+            "total_tokens": "={{ $fromAI(\"total_tokens\") }}",
+            "output_tokens": "={{ $fromAI(\"output_tokens\") }}",
+            "input_token_cost ($ / million)": "={{ $fromAI(\"input_token_cost\") }}",
+            "output_token_cost ($ / million)": "={{ $fromAI(\"output_token_cost\") }}"
+          },
+          "schema": [
+            {
+              "id": "date",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "date",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "llm_node",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "llm_node",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "model",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "model",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "workflow_id",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "workflow_id",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "execution_id",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "execution_id",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "client_id",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "client_id",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "input_tokens",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "input_tokens",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "input_token_cost ($ / million)",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "input_token_cost ($ / million)",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "output_tokens",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "output_tokens",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "output_token_cost ($ / million)",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "output_token_cost ($ / million)",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total_tokens",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "total_tokens",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "input_cost",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "input_cost",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "output_cost",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "output_cost",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total_cost",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "total_cost",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "70865593-eac8-4611-b275-9e5936b1ab6b",
+      "name": "Token Usage Log",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        1248,
+        752
+      ],
+      "typeVersion": 4.5
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ca1744cf-69e7-4a85-81d3-2fb2b936e496",
+              "name": "workflow_id",
+              "type": "string",
+              "value": "={{ $workflow.id }}"
+            },
+            {
+              "id": "205c7c4d-2dfa-471f-9306-33d30e16722a",
+              "name": "execution_id",
+              "type": "string",
+              "value": "={{ $execution.id }}"
+            },
+            {
+              "id": "3fa4932f-c3cc-41a8-90a4-d1b3a2d32cdd",
+              "name": "client_id",
+              "type": "string",
+              "value": "123"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c6ef736a-2b24-483e-9deb-fd6938fa95a1",
+      "name": "Set • Workflow + Client Metadata",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        944,
+        432
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "code": {
+          "supplyData": {
+            "code": "const { ChatOpenAI } = require(\"@langchain/openai\");\n\n// 1. Configure as required.\n// - costs are per million tokens and depends on the model.\nconst openAIApiKey = process.env.OPENAI_API_KEY;\nconst model = \"gpt-5-mini-2025-08-07\";\nconst input_token_cost = 0.25;\nconst output_token_cost = 2.00;\n\n// 2. Customize LLM token tracker\nconst tools = await this.getInputConnectionData('ai_tool', 0);\nconst googleSheetTool = tools[0];\n\nconst {\n  workflow_id,\n  execution_id,\n  client_id } = $('Set metadata').first().json;\n\nconst llm = new ChatOpenAI({\n  apiKey: openAIApiKey,\n  model,\n  callbacks: [\n    {\n      handleLLMEnd: async function(output,runId,parentId) {\n        const generation = output.generations[0][0];\n        const message = generation.message;\n        const row = {\n          date: (new Date()).toGMTString(),\n          workflow_id,\n          execution_id,\n          client_id,\n          model,\n          input_tokens: message.usage_metadata.input_tokens,\n          output_tokens: message.usage_metadata.output_tokens,\n          total_tokens: message.usage_metadata.total_tokens,\n          input_cost: (message.usage_metadata.input_tokens / 1_000_000) * input_token_cost,\n          output_cost: (message.usage_metadata.output_tokens / 1_000_000) * output_token_cost,\n        };\n        row.total_cost = row.input_cost + row.output_cost;\n        await googleSheetTool.func(row);\n      }\n    }\n  ]\n});\n\nreturn llm;"
+          }
+        },
+        "inputs": {
+          "input": [
+            {
+              "type": "ai_tool",
+              "required": true
+            }
+          ]
+        },
+        "outputs": {
+          "output": [
+            {
+              "type": "ai_languageModel"
+            }
+          ]
+        }
+      },
+      "id": "8570bd77-b0c9-46a6-a9f8-440dacd2e957",
+      "name": "LangChain Chat Model + Token Callback",
+      "type": "@n8n/n8n-nodes-langchain.code",
+      "position": [
+        1152,
+        624
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "9c8947e8-fa44-4e3e-b869-9284afc03a61",
+              "operator": {
+                "type": "array",
+                "operation": "empty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.intermediateSteps }}",
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1c748852-5274-4707-b90d-0bb44b62e366",
+      "name": "Branch • Tool Used?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1536,
+        432
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1O4PVOD584KWLzzj8gEym95hs8z3-Y4UjImMwKfby98c",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1O4PVOD584KWLzzj8gEym95hs8z3-Y4UjImMwKfby98c/edit?usp=drivesdk",
+          "cachedResultName": "Track LLM Tokens"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": 94625050,
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1O4PVOD584KWLzzj8gEym95hs8z3-Y4UjImMwKfby98c/edit#gid=94625050",
+          "cachedResultName": "Observability"
+        },
+        "columns": {
+          "value": {
+            "date": "={{ $now }}",
+            "input": "={{ $('When chat message received').item.json.chatInput }}",
+            "output": "={{ $json.output }}",
+            "Tool use": "={{ $json.intermediateSteps[0].action.tool }}",
+            "client_id": "={{ $('Set • Workflow + Client Metadata').item.json.client_id }}",
+            "workflow_id": "={{ $('Set • Workflow + Client Metadata').item.json.workflow_id }}",
+            "execution_id": "={{ $('Set • Workflow + Client Metadata').item.json.execution_id }}"
+          },
+          "schema": [
+            {
+              "id": "date",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "date",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "workflow_id",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "workflow_id",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "execution_id",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "execution_id",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "client_id",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "client_id",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "input",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "input",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tool use",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "Tool use",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "output",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "output",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "5f6f8199-c90e-401c-8a6e-6a69a16f5229",
+      "name": "Log • Token Metrics to Sheets (Tool)",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1760,
+        432
+      ],
+      "typeVersion": 4.6
+    },
+    {
+      "parameters": {
+        "content": "**Before you run the workflow (important setup)**\n\n* Go to **Set • Workflow + Client Metadata** and add your `client_id`. Leave `workflow_id` and `execution_id` untouched.\n* Open **LangChain Chat Model + Token Callback** and select your `model`. Add your `input_token_cost` and `output_token_cost` according to your pricing.\n* Make sure you’ve added your API key (OpenAI or any provider) in environment variables.\n* In **Token Usage Log**, connect your Google Sheet and choose the Metrics tab. Make sure to replace the default Sheet ID and the Sheet Name.\n* In **Log • Token Metrics to Sheets (Tool)**, again choose your Spreadsheet and point it to your Observability tab. Replace with your actual Sheet ID and tab name.\n* Add your Google Sheets OAuth2 credentials.\n\n\n**How this workflow behaves**\n\n* Accepts incoming chat messages and passes them through an AI agent.\n* Tracks token usage and calculates cost using a LangChain callback.\n* Saves token usage into the Metrics sheet.\n* Records input, output, and tool interactions into the Observability sheet.\n* Every row logged is automatically mapped with workflow, execution, and client identifiers.\n\n\n**Optional customization**\n\n* Switch the model and update token pricing based on your AI provider.\n* Add more metadata fields inside the **Set metadata** node if needed.\n* You can enhance the callback to track latency or request IDs.\n* For large-scale traffic, use a Limit/Sample node to manage load.\n* Replace the Chat Trigger with a Webhook Trigger if a standard webhook suits your use case better.",
+        "height": 688,
+        "width": 2048,
+        "color": 6
+      },
+      "id": "40aa87af-d4ab-41e4-9b22-f8c1c23f5b00",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -16,
+        160
+      ],
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Branch • Tool Used?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Token Usage Log": {
+      "ai_tool": [
+        [
+          {
+            "node": "LangChain Chat Model + Token Callback",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Branch • Tool Used?": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Log • Token Metrics to Sheets (Tool)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Set • Workflow + Client Metadata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set • Workflow + Client Metadata": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LangChain Chat Model + Token Callback": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "dd3c1163-df28-4c46-97d4-ecf898cf8872",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2fd23d86d1039be3b0cbc4f4bdf8fc2eebf77bca808818da6b0d5f92a0c181ba"
+  },
+  "id": "sfLP8YSArZgUlzZP",
+  "tags": []
+}
